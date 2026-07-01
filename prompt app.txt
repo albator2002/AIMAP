@@ -1,0 +1,77 @@
+Crée une application mobile React Native (avec Expo) dont l'écran principal est une WebView plein écran affichant l'URL suivante : [https://regieessencequebec.ca/?app=true].
+
+Spécifications techniques :
+
+    Utilise la bibliothèque react-native-webview.
+
+    Assure-toi que la page web s'adapte à toute la surface de l'écran (flex: 1).
+
+    Ajoute un indicateur de chargement (ActivityIndicator) centré qui s'affiche pendant le chargement de la page.
+
+    Active le support du JavaScript et du stockage local (domStorageEnabled).
+
+    Gère le bouton 'Retour' physique d'Android pour qu'il permette de revenir à la page précédente dans l'historique de la WebView au lieu de quitter l'application directement."
+
+
+
+
+Modifie l'application pour que la WebView respecte la Safe Area du Pixel 10.
+
+Instructions :
+
+    Utilise le composant SafeAreaView de react-native ou, mieux, la bibliothèque react-native-safe-area-context.
+
+    Assure-toi que l'en-tête de la page web ne soit pas caché par la barre d'état (status bar) ou l'encoche de la caméra.
+
+    Applique un conteneur avec un flex: 1 et utilise les insets pour ajouter un rembourrage (padding) dynamique en haut de l'écran.
+
+    La couleur de fond de la zone de sécurité doit correspondre à la couleur principale du site web pour une transition fluide."
+
+
+
+Le Prompt d'intégration (Cursor / Bolt / Replit)
+
+    "Ajoute un bouton de rafraîchissement (refresh) en haut à droite de l'application.
+
+    Spécifications techniques :
+
+        Utilise l'icône 'refresh' de la bibliothèque @expo/vector-icons (Ionicons ou MaterialIcons).
+
+        Place le bouton dans un en-tête (Header) personnalisé situé juste en dessous de la barre d'état du Pixel 10.
+
+        Lors de l'appui sur l'icône, utilise la méthode .reload() de la référence de la WebView (webviewRef).
+
+        Assure-toi que le bouton a une zone de contact tactile d'au moins 44x44 pixels pour une bonne ergonomie.
+
+        Le bouton doit avoir un effet de feedback visuel (opacité) quand on clique dessus."
+
+
+Le Prompt pour le "Pull-to-Refresh"
+
+    "Ajoute la fonctionnalité Pull-to-Refresh sur la WebView.
+
+    Spécifications techniques :
+
+        Enveloppe la WebView dans un composant ScrollView de React Native.
+
+        Utilise le composant RefreshControl natif pour afficher l'indicateur de chargement circulaire d'Android lors du glissement vers le bas.
+
+        Connecte l'action du RefreshControl à la méthode .reload() de la WebView (webviewRef).
+
+        Assure-toi que le défilement (scrolling) naturel du site web ne soit pas bloqué par le geste de rafraîchissement (le Pull-to-Refresh ne doit se déclencher que si l'utilisateur est tout en haut de la page web).
+
+        Masque l'indicateur de chargement dès que la WebView a fini de charger la page (utilise l'événement onLoadEnd)."
+
+
+
+"Modifie le code pour supprimer définitivement le bouton de rafraîchissement (icône) et son conteneur (Header) en haut de l'écran.
+
+Instructions :
+
+    Retire le composant TouchableOpacity ou Pressable qui gérait l'icône de rafraîchissement.
+
+    Conserve uniquement le mécanisme Pull-to-Refresh avec le RefreshControl pour recharger la page.
+
+    Ajuste la SafeAreaView pour s'assurer que la WebView commence directement sous la barre d'état (Status Bar) du Pixel 10, sans laisser d'espace vide à l'emplacement de l'ancien Header.
+
+    Nettoie le code en supprimant les styles inutilisés (comme styles.header ou styles.refreshButton) ainsi que les imports d'icônes s'ils ne servent plus."
